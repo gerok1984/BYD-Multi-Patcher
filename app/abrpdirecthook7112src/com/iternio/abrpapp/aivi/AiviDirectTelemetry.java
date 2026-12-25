@@ -115,8 +115,15 @@ public final class AiviDirectTelemetry {
             try {
                 // An SSE comment opens the stream immediately even if the BYD provider is not ready yet.
                 writeUtf8(": byd direct telemetry\n\n");
+                com.iternio.abrpapp.aivi.AiviTtsLog.state("SOC_STREAM");
+                Boolean lastAvailable = null;
                 while (!Thread.currentThread().isInterrupted()) {
                     SocReading reading = readSoc(context);
+                    boolean available = reading.percent != null;
+                    if (lastAvailable == null || lastAvailable != available) {
+                        com.iternio.abrpapp.aivi.AiviTtsLog.state(available ? "SOC_AVAILABLE" : "SOC_UNAVAILABLE");
+                        lastAvailable = available;
+                    }
                     if (reading.percent != null) {
                         String time = utcNow();
                         double fraction = reading.percent / 100.0;

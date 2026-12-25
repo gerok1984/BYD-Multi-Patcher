@@ -451,7 +451,7 @@ public class MainActivity extends AppCompatActivity {
             txtSourceVersion.setText(engineWaze59
                     ? "Waze 5.9.5.4 · older version — may run quicker on slower hardware · 2-architecture APKM"
                     : "Waze 5.24.0.1 · Android 10+ · arm64 · 480-640dpi APKM");
-            btnBrowse.setText("BROWSE APKM");
+            btnBrowse.setText("BUSCAR APKM");
             if (switchWazeWide != null) { switchWazeWide.setChecked(true); switchWazeWide.setEnabled(false); }
             applyWazeStaticText();
             loadingWazeUi = true;
@@ -481,12 +481,12 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        btnBrowse.setText("BROWSE APKM");
+        btnBrowse.setText("BUSCAR APKM");
         txtSlotsVersion.setText(engine89 ? "8.9" : "9.1");
         txtSourceVersion.setText(engine89
                 ? "Spotify " + BuildConfigData.V89_SUPPORTED_VERSION + " · Android 5.0+ · arm64-v8a + x86 · 160-640dpi APKM"
                 : "Spotify " + BuildConfigData.SUPPORTED_VERSION + " · Android 8.0+ · universal · 120-640dpi APKM");
-        txtBrandingHint.setText("0° = original Spotify colours.");
+        txtBrandingHint.setText("0° = colores originales de Spotify.");
         editAppName.setFilters(new InputFilter[]{new InputFilter.LengthFilter(engine89 ? 24 : 32)});
         sourceApk = sourceFileForProfile(engine89 ? "89" : "91");
         clearIconPreviews();
@@ -506,8 +506,8 @@ public class MainActivity extends AppCompatActivity {
         if (btnApkMirror == null || btnDiagnostics == null || btnRefresh == null) return;
         btnApkMirror.setVisibility(View.VISIBLE);
         btnApkMirror.setText(isWazeProfile() ? "APK MIRROR" : "APK MIRROR");
-        btnDiagnostics.setText("DIAGNOSTICS");
-        btnRefresh.setText("REFRESH");
+        btnDiagnostics.setText("DIAGNÓSTICO");
+        btnRefresh.setText("ACTUALIZAR");
         btnDiagnostics.setVisibility(View.VISIBLE);
         btnRefresh.setVisibility(View.VISIBLE);
     }
@@ -758,7 +758,7 @@ public class MainActivity extends AppCompatActivity {
             seekIconHue.setProgress(IconBrandingUtil.normaliseHue(hue));
             txtIconHue.setText(IconBrandingUtil.normaliseHue(hue) + "°");
             switchIconBadge.setChecked(badge);
-            txtOptimiseHint.setText("Installs matched DexMetadata for faster startup.");
+            txtOptimiseHint.setText("Metadatos compatibles para acelerar el arranque.");
             txtSelectedSlotTitle.setText("Spotify 9.1");
         }
 
@@ -882,7 +882,7 @@ public class MainActivity extends AppCompatActivity {
 
     private volatile AbrpVersionProfile abrpSourceProfile;
     private AbrpVersionProfile abrpTargetProfile() {
-        return abrpSourceProfile == null ? AbrpVersionProfile.VERSION_804 : abrpSourceProfile;
+        return abrpSourceProfile == null ? AbrpVersionProfile.VERSION_805 : abrpSourceProfile;
     }
 
     private String currentProfileCode() {
@@ -1333,12 +1333,12 @@ public class MainActivity extends AppCompatActivity {
         final boolean disableGoogleAnalytics = switchAbrpDisableGoogleAnalytics.isChecked();
         final boolean lightMap = switchAbrpLightMap.isChecked();
         if (lightMap && (abrpSourceProfile == null || !AbrpPerformanceHermesPatch.supports(abrpSourceProfile))) {
-            Toast.makeText(this, "La carte allégée nécessite le bundle ABRP 7.1.12 vérifié (ABRP 8.0.4 intègre déjà une option de carte basse définition).", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "El mapa ligero requiere ABRP 7.1.12; ABRP 8.x incluye su propio ajuste.", Toast.LENGTH_LONG).show();
             return;
         }
         if ((disableGooglePlayServices || disableGoogleAnalytics)
                 && (abrpSourceProfile == null || !AbrpGoogleHermesPatch.supports(abrpSourceProfile))) {
-            Toast.makeText(this, "Les options Google nécessitent le bundle ABRP 7.1.12 ou 8.0.4 vérifié.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Las opciones Google requieren ABRP 7.1.12 u 8.0.4 verificado.", Toast.LENGTH_LONG).show();
             return;
         }
         final String cerenceLanguageTag;
@@ -1638,7 +1638,7 @@ public class MainActivity extends AppCompatActivity {
         if (engineAbrp) {
             PackageInfo abrp = installedPackageInfo(BuildConfigData.ABRP_PACKAGE);
             txtAbrpInstalled.setText(abrp == null ? "Not installed\n" + BuildConfigData.ABRP_PACKAGE
-                    : "Installed · " + abrp.versionName + "\n" + BuildConfigData.ABRP_PACKAGE);
+                    : "Instalada · " + abrp.versionName + "\n" + BuildConfigData.ABRP_PACKAGE);
             btnAbrpInfo.setEnabled(abrp != null);
             updatePatchButton();
             return;
@@ -1646,7 +1646,7 @@ public class MainActivity extends AppCompatActivity {
         if (isWazeProfile()) {
             PackageInfo waze = installedPackageInfo(BuildConfigData.WAZE_PACKAGE);
             txtWazeInstalled.setText(waze == null ? "Not installed\n" + BuildConfigData.WAZE_PACKAGE
-                    : "Installed · " + waze.versionName + "\n" + BuildConfigData.WAZE_PACKAGE);
+                    : "Instalada · " + waze.versionName + "\n" + BuildConfigData.WAZE_PACKAGE);
             btnWazeInfo.setEnabled(waze != null);
             updatePatchButton();
             return;
@@ -1670,15 +1670,15 @@ public class MainActivity extends AppCompatActivity {
         if (engineAbrp) {
             PackageInfo installed = installedPackageInfo(BuildConfigData.ABRP_PACKAGE);
             if (!currentSourceValid()) {
-                btnPatchInstall.setText("SELECT ABRP " + AbrpVersionProfile.SUPPORTED_LABEL + " APKM");
+                btnPatchInstall.setText("SELECCIONAR ABRP " + AbrpVersionProfile.SUPPORTED_LABEL + " APKM");
             } else if (installed == null) {
-                btnPatchInstall.setText("INSTALL ABRP " + abrpTargetProfile().versionName);
+                btnPatchInstall.setText("INSTALAR ABRP " + abrpTargetProfile().versionName);
             } else if (installed.getLongVersionCode() == abrpTargetProfile().versionCode) {
-                btnPatchInstall.setText("REINSTALL ABRP " + abrpTargetProfile().versionName);
+                btnPatchInstall.setText("REINSTALAR ABRP " + abrpTargetProfile().versionName);
             } else if (installed.getLongVersionCode() < abrpTargetProfile().versionCode) {
-                btnPatchInstall.setText("UPDATE TO ABRP " + abrpTargetProfile().versionName);
+                btnPatchInstall.setText("ACTUALIZAR A ABRP " + abrpTargetProfile().versionName);
             } else {
-                btnPatchInstall.setText("DOWNGRADE ABRP · UNINSTALL FIRST");
+                btnPatchInstall.setText("VERSIÓN ANTERIOR · DESINSTALAR ANTES");
             }
             btnPatchInstall.setEnabled(currentSourceValid());
             return;
@@ -1688,7 +1688,7 @@ public class MainActivity extends AppCompatActivity {
             PackageInfo installed = installedPackageInfo(BuildConfigData.WAZE_PACKAGE);
             WazePatchEngine.Validation source = currentWazeValidation();
             long targetCode = source != null && source.ok ? source.versionCode : currentTargetVersionCode();
-            if (installed == null) btnPatchInstall.setText("PATCH & INSTALL WAZE");
+            if (installed == null) btnPatchInstall.setText("PARCHEAR E INSTALAR WAZE");
             else if (!isSignedByManager(BuildConfigData.WAZE_PACKAGE)) btnPatchInstall.setText("REINSTALL PATCHED WAZE");
             else if (installed.getLongVersionCode() == targetCode) btnPatchInstall.setText("APPLY WIDE-SCREEN PATCH");
             else if (installed.getLongVersionCode() < targetCode) btnPatchInstall.setText("UPDATE & PATCH WAZE");
@@ -1698,14 +1698,14 @@ public class MainActivity extends AppCompatActivity {
         String pkg = radioSecondary != null && radioSecondary.isChecked() ? currentSecondaryPackage() : currentPrimaryPackage();
         PackageInfo installed = installedPackageInfo(pkg);
         if (installed == null) {
-            btnPatchInstall.setText("PATCH & INSTALL");
+            btnPatchInstall.setText("PARCHEAR E INSTALAR");
             return;
         }
 
         long installedCode = installed.getLongVersionCode();
         long targetCode = currentTargetVersionCode();
         if (installedCode == targetCode) {
-            btnPatchInstall.setText("APPLY CHANGES");
+            btnPatchInstall.setText("APLICAR CAMBIOS");
         } else if (installedCode < targetCode) {
             btnPatchInstall.setText("UPGRADE SLOT TO " + (engine89 ? "8.9" : "9.1"));
         } else {
@@ -1758,9 +1758,9 @@ public class MainActivity extends AppCompatActivity {
         boolean newer = installed.getLongVersionCode() > abrpTargetProfile().versionCode;
         boolean officialSignature = !isSignedByManager(BuildConfigData.ABRP_PACKAGE);
         new android.app.AlertDialog.Builder(this)
-                .setTitle("Uninstall existing ABRP first?")
-                .setMessage("Installed ABRP: " + installed.versionName + "\n"
-                        + "Selected source: ABRP " + abrpTargetProfile().versionName + "\n\n"
+                .setTitle("¿Desinstalar ABRP primero?")
+                .setMessage("ABRP instalado: " + installed.versionName + "\n"
+                        + "Archivo seleccionado: ABRP " + abrpTargetProfile().versionName + "\n\n"
                         + (newer ? "Android blocks an in-place downgrade. " : "")
                         + (officialSignature ? "The BYD-patched build uses the Patcher's local signing certificate, so Android cannot install it over the official ABRP signature. " : "")
                         + "Uninstalling ABRP removes its local app data. "
@@ -1811,7 +1811,7 @@ public class MainActivity extends AppCompatActivity {
     private String slotStatus(String pkg, boolean official) {
         try {
             PackageInfo pi = getPackageManager().getPackageInfo(pkg, 0);
-            if (official) return "Installed · " + pi.versionName + "\n" + pkg;
+            if (official) return "Instalada · " + pi.versionName + "\n" + pkg;
             CharSequence label = pi.applicationInfo.loadLabel(getPackageManager());
             String shown = label == null ? "SpotifyPlus" : label.toString().trim();
             return shown + "\nInstalled · " + pi.versionName + "\n" + pkg;

@@ -34,7 +34,7 @@ public final class CerenceLanguageConfigTest {
             CerenceLanguageConfig.encode(null);
             throw new AssertionError("Accepted null tag");
         } catch (IllegalArgumentException expected) {}
-        if (!"fr-FR".equals(CerenceLanguageConfig.DEFAULT_TAG)) throw new AssertionError();
+        if (!"es-ES".equals(CerenceLanguageConfig.DEFAULT_TAG)) throw new AssertionError();
         String[] tags = CerenceLanguageConfig.tags();
         tags[0] = "bad";
         if (!"fr-FR".equals(CerenceLanguageConfig.tags()[0])) throw new AssertionError("Mutable catalog");

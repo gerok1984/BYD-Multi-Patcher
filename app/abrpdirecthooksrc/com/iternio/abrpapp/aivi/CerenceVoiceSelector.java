@@ -65,8 +65,11 @@ final class CerenceVoiceSelector {
 
     /** A rejected voice must not leave Ark speaking its previous/default language. */
     static void activateVoiceId(Object framework, String voiceId) throws ReflectiveOperationException {
-        Object accepted = framework.getClass().getMethod("setTtsVoiceId", String.class).invoke(framework, voiceId);
-        if (!Boolean.TRUE.equals(accepted)) {
+        java.lang.reflect.Method method = framework.getClass().getMethod("setTtsVoiceId", String.class);
+        Object accepted = method.invoke(framework, voiceId);
+        // Some Cerence builds expose a void setter. Preserve explicit rejection,
+        // but do not assume that a successful void invocation means false.
+        if (method.getReturnType() != Void.TYPE && !Boolean.TRUE.equals(accepted)) {
             throw new IllegalStateException("Cerence rejected installed voice ID: " + voiceId);
         }
     }

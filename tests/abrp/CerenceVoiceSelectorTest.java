@@ -13,6 +13,11 @@ public final class CerenceVoiceSelectorTest {
         public boolean setTtsVoiceId(String id) { appliedVoiceId = id; return accepts; }
     }
 
+    public static final class VoidFramework {
+        String applied;
+        public void setTtsVoiceId(String id) { applied = id; }
+    }
+
     public static final class InstalledVoice {
         private final Object language;
         private final String id;
@@ -93,6 +98,9 @@ public final class CerenceVoiceSelectorTest {
         Framework accepted = new Framework(true);
         CerenceVoiceSelector.activateVoiceId(accepted, audrey);
         expect(audrey, accepted.appliedVoiceId);
+        VoidFramework legacy = new VoidFramework();
+        CerenceVoiceSelector.activateVoiceId(legacy, audrey);
+        expect(audrey, legacy.applied);
         Framework rejected = new Framework(false);
         try {
             CerenceVoiceSelector.activateVoiceId(rejected, audrey);

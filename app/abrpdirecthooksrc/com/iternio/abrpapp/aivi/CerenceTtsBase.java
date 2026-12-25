@@ -110,7 +110,7 @@ public class CerenceTtsBase {
             return alias + " -> " + voiceId + " [" + language + ", " + voiceName + ", " + gender + "]";
         }
     }
-    private static volatile Locale selectedLocale = Locale.FRANCE;
+    private static volatile Locale selectedLocale = Locale.forLanguageTag(CerenceLanguageConfig.DEFAULT_TAG);
 
     private volatile UtteranceProgressListener progressListener;
     private volatile String currentUtteranceId;
@@ -146,7 +146,7 @@ public class CerenceTtsBase {
             }
         } catch (Exception invalidConfig) {
             initError = invalidConfig;
-            Log.e("BYD-ABRP-TTS", "Invalid Cerence language configuration", invalidConfig);
+            Log.e("BYD-ABRP-TTS", "Invalid Cerence language configuration");
             notifyInit(listener, TextToSpeech.ERROR);
             return;
         }
@@ -172,7 +172,11 @@ public class CerenceTtsBase {
                     long started = System.currentTimeMillis();
                     try {
                         AiviTtsLog.i("Cerence initialization thread started");
+                        AiviTtsLog.state("TTS_INIT");
+                        Log.i("BYD-ABRP-TTS", "Cerence initialization started");
                         initCerence();
+                        AiviTtsLog.state("TTS_READY");
+                        Log.i("BYD-ABRP-TTS", "Cerence initialization succeeded");
                         AiviTtsLog.i("BYD native Cerence TTS ready; voice=" + selectedVoiceId
                                 + " elapsedMs=" + (System.currentTimeMillis() - started));
                         finishInit(TextToSpeech.SUCCESS, null);
@@ -182,7 +186,8 @@ public class CerenceTtsBase {
                                 + (System.currentTimeMillis() - started) + "ms", cause);
                         // Routine tracing is disabled in production; keep initialization
                         // failures visible, including voice inventory on locale errors.
-                        Log.e("BYD-ABRP-TTS", "Cerence TTS initialization failed for " + selectedLocale.toLanguageTag(), cause);
+                        AiviTtsLog.state("TTS_FAILED");
+                        Log.e("BYD-ABRP-TTS", "Cerence init failed: " + cause.getClass().getSimpleName());
                         finishInit(TextToSpeech.ERROR, cause);
                     }
                 }
@@ -269,6 +274,7 @@ public class CerenceTtsBase {
         }
         AiviTtsLog.i("initCerence: installed TTS voices=" + CerenceVoiceSelector.describe(voices));
         availableCerenceVoices = buildVoiceCatalog(voices);
+        Log.i("BYD-ABRP-TTS", "Installed voices: " + availableCerenceVoices.size());
         if (availableCerenceVoices.isEmpty()) {
             throw new IllegalStateException("Cerence Ark voices could not be converted for ABRP");
         }
@@ -830,6 +836,8 @@ public class CerenceTtsBase {
         // engine entry so ABRP's settings/UI also sees this backend as available,
         // even though it is not registered as a system TextToSpeechService.
         TextToSpeech.EngineInfo e = new TextToSpeech.EngineInfo();
+        AiviTtsLog.state("TTS_ENGINE_REQUESTED");
+        Log.i("BYD-ABRP-TTS", "Engine requested");
         e.name = getDefaultEngine();
         e.label = "BYD Cerence";
         e.icon = 0;

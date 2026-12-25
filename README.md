@@ -1,4 +1,4 @@
-# BYD Multi Patcher 2.1 — edición en castellano
+# BYD Multi Patcher 2.2 — edición experimental en castellano
 
 **Spotify, Waze y ABRP en la pantalla de tu BYD.** Fork comunitario del proyecto de [AR-D-R](https://github.com/AR-D-R/BYD-Multi-Patcher), con las ampliaciones de [Kiroha](https://github.com/Kiroha/BYD-Multi-Patcher) y una compilación Android lista para instalar.
 
@@ -7,6 +7,16 @@
 > **Versión experimental:** ABRP 8.0.4 se ha instalado y ejecutado en un BYD Dolphin, pero el motor de voz BYD Cerence no aparece en los ajustes de voz de esa versión en la prueba realizada. Pendiente de diagnóstico. No se garantiza el funcionamiento de todas las funciones en todos los firmwares.
 
 ![Interfaz del parcheador](docs/images/app.png)
+
+## Novedades 2.2
+
+- Perfil ABRP 8.0.5 adaptado de [dpatrongomez #17](https://github.com/AR-D-R/BYD-Multi-Patcher/pull/17), conservando los cuatro perfiles anteriores.
+- Español de España por defecto para nuevas configuraciones y compatibilidad con variantes de la API de voz Cerence.
+- Registro técnico de estado TTS, GPS y SOC sin datos de ruta ni porcentaje de batería.
+- Textos principales y controles Android traducidos al castellano.
+- [Notas técnicas, pruebas y limitaciones](docs/GEROK-2.2.md).
+
+**Advertencia:** nueva firma de depuración; no desinstales la edición anterior sin guardar sus datos y clave de firma. La prueba en el coche y el arranque offline completo siguen pendientes.
 
 ## ¿Qué hace?
 
@@ -24,7 +34,7 @@ Adapta aplicaciones Android compatibles a los sistemas multimedia DiLink de BYD 
 | --- | --- |
 | Spotify | 8.9.76.538 y 9.1.82.2161 |
 | Waze | 5.9 (perfil legado), 5.24.0.1 y 5.25.5.0 |
-| ABRP | 7.1.7 (5980), 7.1.8 (6013), 7.1.12 (6050) y 8.0.4 (6166) |
+| ABRP | 7.1.7 (5980), 7.1.8 (6013), 7.1.12 (6050) 8.0.4 (6166) y 8.0.5 (6179) |
 
 La detección es estricta: no sirve cualquier versión ni cualquier variante del paquete. Comprueba el perfil y el archivo original antes de parchear.
 
@@ -35,8 +45,9 @@ La detección es estricta: no sirve cualquier versión ni cualquier variante del
 | 7.1.7 / 7.1.8 | Paquete universal de 36 APK (7 densidades y 24 idiomas) |
 | 7.1.12 | ARM (arm64-v8a + armeabi-v7a), 34 APK |
 | **8.0.4** | **arm64-v8a, 480–640 dpi, Android 10+, compilación 6166**, 28 APK |
+| **8.0.5 (experimental)** | **arm64-v8a, 480–640 dpi, Android 10+, compilación 6179**, 28 APK |
 
-[ABRP 7.1.7](https://www.apkmirror.com/apk/rivian-llc-2/a-better-routeplanner-abrp/a-better-routeplanner-abrp-7-1-7-release/a-better-routeplanner-abrp-7-1-7-android-apk-download/) · [ABRP 7.1.12](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-7-1-12-release/a-better-routeplanner-abrp-7-1-12-android-apk-download/) · [ABRP 8.0.4](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-8-0-4-release/a-better-routeplanner-abrp-8-0-4-android-apk-download/)
+[ABRP 7.1.7](https://www.apkmirror.com/apk/rivian-llc-2/a-better-routeplanner-abrp/a-better-routeplanner-abrp-7-1-7-release/a-better-routeplanner-abrp-7-1-7-android-apk-download/) · [ABRP 7.1.12](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-7-1-12-release/a-better-routeplanner-abrp-7-1-12-android-apk-download/) · [ABRP 8.0.4](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-8-0-4-release/a-better-routeplanner-abrp-8-0-4-android-apk-download/) · [ABRP 8.0.5](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-8-0-5-release/a-better-routeplanner-abrp-8-0-5-android-apk-download/)
 
 ## Instalación paso a paso
 

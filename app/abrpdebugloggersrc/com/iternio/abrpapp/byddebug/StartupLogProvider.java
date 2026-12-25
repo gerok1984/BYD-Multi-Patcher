@@ -55,6 +55,16 @@ public final class StartupLogProvider extends ContentProvider {
     private static final long MAIN_THREAD_TIMEOUT_MS = 1500L;
     private static final AtomicBoolean STARTED = new AtomicBoolean(false);
 
+    private static final java.util.concurrent.ConcurrentLinkedQueue<String> HOOK_STATES =
+            new java.util.concurrent.ConcurrentLinkedQueue<>();
+    private static final java.util.concurrent.atomic.AtomicInteger HOOK_COUNT =
+            new java.util.concurrent.atomic.AtomicInteger();
+    public static void recordHookState(String state) {
+        if (!java.util.Arrays.asList("SOC_STREAM", "SOC_AVAILABLE", "SOC_UNAVAILABLE",
+                "TTS_INIT", "TTS_READY", "TTS_FAILED", "TTS_ENGINE_REQUESTED").contains(state)) return;
+        if (HOOK_COUNT.incrementAndGet() <= 100) HOOK_STATES.add(state);
+    }
+
     @Override public boolean onCreate() {
         final Context context = getContext();
         if (context == null || !STARTED.compareAndSet(false, true)) return true;
@@ -102,6 +112,8 @@ public final class StartupLogProvider extends ContentProvider {
             long nextSample = started;
             while (android.os.SystemClock.elapsedRealtime() - started < CAPTURE_MS) {
                 long now = android.os.SystemClock.elapsedRealtime();
+                String hook;
+                while ((hook = HOOK_STATES.poll()) != null) session.event("HOOK " + hook);
                 if (now >= nextSample) {
                     session.sample();
                     nextSample = now + SAMPLE_MS;
@@ -161,6 +173,12 @@ public final class StartupLogProvider extends ContentProvider {
         writer.write("Display: " + dm.widthPixels + "x" + dm.heightPixels
                 + " px, density=" + dm.density + ", densityDpi=" + dm.densityDpi
                 + ", scaledDensity=" + dm.scaledDensity);
+        writer.newLine();
+        try {
+            android.location.LocationManager manager = (android.location.LocationManager)
+                    context.getSystemService(Context.LOCATION_SERVICE);
+            writer.write("GPS provider enabled: " + (manager != null && manager.isProviderEnabled("gps")));
+        } catch (RuntimeException error) { writer.write("GPS provider state unavailable"); }
         writer.newLine();
         writer.write("WebView provider: " + webViewProvider());
         writer.newLine();

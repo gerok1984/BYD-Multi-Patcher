@@ -1,0 +1,36 @@
+name: Compilar y comprobar Android
+on:
+  push:
+    branches: [main, 'gerok/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'build-tools;35.0.1'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Probar selección Cerence
+        run: |
+          mkdir -p /tmp/cerence-test
+          javac -d /tmp/cerence-test app/abrpsharedsrc/com/bydmultipatcher/abrp/CerenceLanguageConfig.java app/abrpdirecthooksrc/com/iternio/abrpapp/aivi/CerenceVoiceSelector.java tests/abrp/CerenceLanguageConfigTest.java tests/abrp/CerenceVoiceSelectorTest.java
+          java -cp /tmp/cerence-test com.bydmultipatcher.abrp.CerenceLanguageConfigTest
+          java -cp /tmp/cerence-test com.iternio.abrpapp.aivi.CerenceVoiceSelectorTest
+      - name: Probar guardas sintéticas 8.0.5
+        run: |
+          javac -d /tmp/cerence-test app/src/main/java/com/bydspotifymanager/app/Abrp805PatchUtil.java tests/abrp/Hermes805GuardTest.java
+          java -cp /tmp/cerence-test com.bydspotifymanager.app.Hermes805GuardTest
+      - name: Construir APK
+        run: bash ./gradlew --no-daemon :app:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BYD-Multi-Patcher-debug-no-production
+          path: app/build/outputs/apk/debug/*.apk
