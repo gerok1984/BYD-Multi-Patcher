@@ -15,9 +15,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Preparar Android SDK del runner
-        run: |
-          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'build-tools;35.0.1'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0 build-tools;35.0.1'
+          log-accepted-android-sdk-licenses: false
       - uses: gradle/actions/setup-gradle@v4
       - name: Probar selección Cerence
         run: |
