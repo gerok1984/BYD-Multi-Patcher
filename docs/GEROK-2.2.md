@@ -18,4 +18,4 @@ La [PR #15 de kingofiron159-svg](https://github.com/AR-D-R/BYD-Multi-Patcher/pul
 
 ## Corrección de permiso para Cerence (28/12/2026)
 
-Una prueba real de ABRP 8.0.4 en DiLink Android 10 mostró `TTS_INIT` y `TTS_FAILED` separados por unos 30 segundos, y SOC disponible. El manifiesto de ese APKM no declaraba `READ_EXTERNAL_STORAGE`; `WRITE_EXTERNAL_STORAGE` estaba limitado a API 28. Se añade y verifica la declaración de lectura solo al activar Cerence, se solicita únicamente lectura y se registran estados de permiso. Aún requiere compilar y validar en el vehículo. No se incluye el APKM de prueba ni su registro privado.
+Una prueba real de ABRP 8.0.4 en DiLink Android 10 mostró `TTS_INIT` y `TTS_FAILED` separados por unos 30 segundos, y SOC disponible. El manifiesto de ese APKM no declaraba `READ_EXTERNAL_STORAGE`; `WRITE_EXTERNAL_STORAGE` estaba limitado a API 28. Se añade y verifica la declaración de lectura solo al activar Cerence, se solicita únicamente lectura y se registran estados de permiso. Incluido en 2.2-gerok.2; requiere validar en el vehículo. No se incluye el APKM de prueba ni su registro privado.
