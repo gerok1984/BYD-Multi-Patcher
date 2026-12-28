@@ -15,3 +15,7 @@ No se ha probado aún el APKM original 8.0.5 en este entorno ni el TTS en el veh
 La [PR #15 de kingofiron159-svg](https://github.com/AR-D-R/BYD-Multi-Patcher/pull/15) implementa caché de respuestas de inicio para 7.1.7, incluida la respuesta OAuth /token. No se activa sin una revisión de almacenamiento, caducidad, aislamiento entre cuentas y compatibilidad ABI en versiones 8.x. No se deben simular autenticación o permisos. La navegación libre y la instalación simultánea ABRP2 quedan como tareas separadas; no existe un parche completo verificado en los forks inspeccionados.
 
 **Firma:** la clave debug de esta compilación no coincide con la publicada en 2.1. No desinstales el parcheador anterior sin conservar los datos y la clave usada para las apps parcheadas.
+
+## Corrección de permiso para Cerence (28/12/2026)
+
+Una prueba real de ABRP 8.0.4 en DiLink Android 10 mostró `TTS_INIT` y `TTS_FAILED` separados por unos 30 segundos, y SOC disponible. El manifiesto de ese APKM no declaraba `READ_EXTERNAL_STORAGE`; `WRITE_EXTERNAL_STORAGE` estaba limitado a API 28. Se añade y verifica la declaración de lectura solo al activar Cerence, se solicita únicamente lectura y se registran estados de permiso. Aún requiere compilar y validar en el vehículo. No se incluye el APKM de prueba ni su registro privado.

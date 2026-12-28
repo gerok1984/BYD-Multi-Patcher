@@ -61,7 +61,9 @@ public final class StartupLogProvider extends ContentProvider {
             new java.util.concurrent.atomic.AtomicInteger();
     public static void recordHookState(String state) {
         if (!java.util.Arrays.asList("SOC_STREAM", "SOC_AVAILABLE", "SOC_UNAVAILABLE",
-                "TTS_INIT", "TTS_READY", "TTS_FAILED", "TTS_ENGINE_REQUESTED").contains(state)) return;
+                "TTS_INIT", "TTS_READY", "TTS_FAILED", "TTS_ENGINE_REQUESTED",
+                "TTS_STORAGE_MISSING", "TTS_STORAGE_REQUESTED", "TTS_STORAGE_GRANTED",
+                "TTS_STORAGE_TIMEOUT").contains(state)) return;
         if (HOOK_COUNT.incrementAndGet() <= 100) HOOK_STATES.add(state);
     }
 
