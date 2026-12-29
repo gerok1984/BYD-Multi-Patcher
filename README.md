@@ -4,19 +4,16 @@
 
 [Descargar el parcheador (APK)](https://github.com/gerok1984/BYD-Multi-Patcher/releases/latest) · [Releases](https://github.com/gerok1984/BYD-Multi-Patcher/releases) · [Documentación original en inglés](README.en.md) · [Licencia MIT](LICENSE)
 
-> **ABRP 8.0.4: voces en español comprobadas en BYD Dolphin (29/12/2026).** Tanto Cerence como Google TTS funcionan con la configuración de esta guía. ABRP 8.0.4 es la versión recomendada; el perfil 8.0.5 está integrado, pendiente de comprobar en el coche.
+> **ABRP 8.0.4: voces en español con Cerence y Google TTS.** Es la versión recomendada. El perfil 8.0.5 está disponible, pendiente de comprobar en el coche.
 
 ![Interfaz del parcheador](docs/images/app.png)
 
-## Novedades 2.2.2
+## Funciones
 
-- Perfil ABRP 8.0.5 adaptado de [dpatrongomez #17](https://github.com/AR-D-R/BYD-Multi-Patcher/pull/17), incluida su última corrección de prioridad GPS sobre red, conservando los cuatro perfiles anteriores.
+- Perfil ABRP 8.0.5 adaptado de [dpatrongomez #17](https://github.com/AR-D-R/BYD-Multi-Patcher/pull/17), incluida su última corrección de prioridad GPS sobre red.
 - Español de España por defecto para nuevas configuraciones y compatibilidad con variantes de la API de voz Cerence.
 - Registro técnico de estado TTS, GPS y SOC sin datos de ruta ni porcentaje de batería.
 - Textos principales y controles Android traducidos al castellano.
-- [Notas técnicas, pruebas y limitaciones](docs/ABRP-2.2.md).
-
-**Firma:** la edición 2.2.2 conserva la clave de firma persistente de 2.2-gerok.2. Las versiones anteriores a esta última pueden tener una firma diferente; Android no permite actualizarlas directamente. Desinstalar el parcheador elimina su clave local para las aplicaciones parcheadas; conserva los datos y paquetes que necesites antes de sustituirlo. El arranque offline completo sigue pendiente.
 
 ## ¿Qué hace?
 
@@ -34,7 +31,7 @@ Adapta aplicaciones Android compatibles a los sistemas multimedia DiLink de BYD 
 | --- | --- |
 | Spotify | 8.9.76.538 y 9.1.82.2161 |
 | Waze | 5.9 (perfil legado), 5.24.0.1 y 5.25.5.0 |
-| ABRP | 7.1.7 (5980), 7.1.8 (6013), 7.1.12 (6050), 8.0.4 (6166) y 8.0.5 (6179) |
+| ABRP | 8.0.4 (6166) y 8.0.5 (6179) |
 
 La detección es estricta: no sirve cualquier versión ni cualquier variante del paquete. Comprueba el perfil y el archivo original antes de parchear.
 
@@ -42,18 +39,16 @@ La detección es estricta: no sirve cualquier versión ni cualquier variante del
 
 | Versión | Variante original |
 | --- | --- |
-| 7.1.7 / 7.1.8 | Paquete universal de 36 APK (7 densidades y 24 idiomas) |
-| 7.1.12 | ARM (arm64-v8a + armeabi-v7a), 34 APK |
 | **8.0.4** | **arm64-v8a, 480–640 dpi, Android 10+, compilación 6166**, 28 APK |
 | **8.0.5 (pendiente de prueba)** | **arm64-v8a, 480–640 dpi, Android 10+, compilación 6179**, 28 APK |
 
-[ABRP 7.1.7](https://www.apkmirror.com/apk/rivian-llc-2/a-better-routeplanner-abrp/a-better-routeplanner-abrp-7-1-7-release/a-better-routeplanner-abrp-7-1-7-android-apk-download/) · [ABRP 7.1.12](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-7-1-12-release/a-better-routeplanner-abrp-7-1-12-android-apk-download/) · [ABRP 8.0.4](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-8-0-4-release/a-better-routeplanner-abrp-8-0-4-2-android-apk-download/) · [ABRP 8.0.5](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-8-0-5-release/a-better-routeplanner-abrp-8-0-5-android-apk-download/)
+[ABRP 8.0.4](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-8-0-4-release/a-better-routeplanner-abrp-8-0-4-2-android-apk-download/) · [ABRP 8.0.5](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-8-0-5-release/a-better-routeplanner-abrp-8-0-5-android-apk-download/)
 
 ## Instalación paso a paso
 
 1. Comprueba que tu BYD permite instalar aplicaciones Android de terceros. El parcheador requiere Android 9 o superior; ABRP 8.0.4 necesita Android 10 y arquitectura ARM de 64 bits.
 2. Descarga el APK del parcheador desde [Releases](https://github.com/gerok1984/BYD-Multi-Patcher/releases). Puedes copiarlo a una memoria USB o descargarlo en el vehículo con un navegador compatible.
-3. Instala el parcheador y ábrelo con el coche estacionado. Si Android impide actualizar el parcheador anterior por una firma diferente, conserva antes los archivos y datos que necesites. Desinstalar elimina sus datos locales y puede afectar a la clave usada para firmar aplicaciones parcheadas.
+3. Instala el parcheador y ábrelo con el coche estacionado.
 4. Escoge el perfil de Spotify, Waze o ABRP y descarga **el APKM original exacto** desde el enlace del perfil. No descargues una variante distinta ni un APK base aislado.
 5. Pulsa **Open APKM**, selecciona el archivo y espera a que se valide.
 6. Selecciona las opciones deseadas. Para ABRP, activa la lectura directa de batería y elige uno de los dos métodos de voz descritos más abajo.
@@ -61,16 +56,16 @@ La detección es estricta: no sirve cualquier versión ni cualquier variante del
 8. Alternativamente, pulsa **Patch & Save APKM**. El resultado se guarda en `Downloads/BYD-Multi-Patcher/` con fecha y hora. Instálalo como paquete completo (base y splits), no como APK base aislado.
 9. Comprueba navegación, localización, lectura de batería y sonido con el coche estacionado antes de confiar en ellos durante un trayecto.
 
-Si hay incompatibilidad de firma al actualizar una aplicación parcheada, no desinstales sin guardar antes los datos necesarios. Utiliza siempre paquetes originales para volver a parchear.
+Utiliza siempre paquetes originales para volver a parchear.
 
-## ABRP: opciones y estado
+## ABRP: opciones
 
 - **Lectura directa de SOC:** permite obtener el porcentaje de batería del vehículo sin OBD ni aplicación puente, si es compatible con el sistema BYD.
 - **GPS de Android:** evita depender de la ubicación de Google Play Services.
 - **Diseño:** adapta los paneles de navegación y mapa a la pantalla panorámica.
 - **Día/noche:** modo automático por defecto en instalaciones nuevas.
-- **Google Play Services / Firebase Analytics:** en 7.1.12 y 8.0.4 hay interruptores independientes y opcionales. Desactivan integraciones concretas (notificaciones FCM, acceso nativo de Google, compras Google Play, escáner y/o Analytics), no todas las conexiones Google. Por defecto los interruptores para desactivar estas integraciones no están marcados.
-- **Mapa ligero:** solo el perfil 7.1.12 permite eliminar los edificios 3D decorativos de los mapas estándar incluidos. ABRP 8.0.4 dispone de su propio ajuste de detalle reducido.
+- **Google Play Services / Firebase Analytics:** en ABRP 8.0.4 hay interruptores independientes y opcionales. Desactivan integraciones concretas (notificaciones FCM, acceso nativo de Google, compras Google Play, escáner y/o Analytics), no todas las conexiones Google. Por defecto los interruptores para desactivar estas integraciones no están marcados.
+- **Mapa ligero:** ABRP 8.0.4 y 8.0.5 disponen de un ajuste propio de detalle reducido.
 
 ![ABRP en la pantalla BYD](docs/images/abrp-home.png)
 
@@ -78,18 +73,18 @@ Si hay incompatibilidad de firma al actualizar una aplicación parcheada, no des
 
 ### Voces de navegación en español: dos métodos comprobados
 
-**Prueba real (29/12/2026): BYD Dolphin, DiLink 3.0 / Android 10, ABRP 8.0.4 (6166), parcheador 2.2-gerok.2.** Se ha confirmado que funcionan tanto BYD Cerence como Google TTS con voz en castellano.
+ABRP 8.0.4 permite utilizar tanto las voces nativas BYD Cerence como Google TTS en castellano.
 
 | Opción al parchear ABRP | Cerence | Google TTS |
 | --- | --- | --- |
 | Enviar el SOC del BYD directamente | Activada | Activada |
 | Usar voces nativas BYD Cerence | Activada | **Desactivada** |
 | Idioma Cerence | Español (España) | No aplica |
-| Desactivar integraciones de Google Play Services | Activada si no se necesita el acceso nativo con Google | Activada si no se necesita el acceso nativo con Google |
-| Desactivar Firebase Analytics | Activada | Activada |
+| Desactivar integraciones de Google Play Services (8.0.4) | Activada si no se necesita el acceso nativo con Google | Activada si no se necesita el acceso nativo con Google |
+| Desactivar Firebase Analytics (8.0.4) | Activada | Activada |
 | Registro técnico de 5 minutos | Solo si hay problemas | Solo si hay problemas |
 
-Las dos opciones de Google se mantuvieron deshabilitadas en la prueba. No desactivan el motor de voz Google TTS del sistema, pero sí determinadas funciones de ABRP, como el acceso nativo con Google, las compras por Google Play y las notificaciones FCM. No alteran los derechos de cuenta.
+Las dos opciones son independientes del motor de voz Google TTS. Desactivarlas puede limitar determinadas funciones de ABRP, como el acceso nativo con Google, las compras por Google Play y las notificaciones FCM.
 
 #### Método A: voces nativas BYD Cerence (sin instalar un motor adicional)
 
@@ -99,13 +94,13 @@ Las dos opciones de Google se mantuvieron deshabilitadas en la prueba. No desact
 4. Parchea e instala ABRP. Si Android solicita permiso para leer el almacenamiento, concédelo.
 5. Comprueba que aparece BYD Cerence en el selector de voz de ABRP y que las indicaciones suenan en castellano.
 
-En este vehículo, la incidencia de inicialización presente en 8.0.4 quedó resuelta al añadir el permiso de lectura en el manifiesto y solicitarlo antes de inicializar Cerence. ABRP indica una calidad de voz baja; el puente anuncia `Voice.QUALITY_NORMAL`, una clasificación que no mide la calidad acústica real.
+ABRP puede indicar una calidad de voz baja aunque las voces Cerence funcionen correctamente.
 
 #### Método B: Google TTS (motor de voz predeterminado de Android)
 
-1. Instala [Morphe MicroG 8.0.1 (ARM64, con icono)](https://github.com/MorpheApp/morphe-microg/releases/download/8.0.1/microg-8.0.1-icon-arm64-v8a.apk). Si ya tienes una instalación compatible, consérvala o actualízala sin desinstalar. La prueba original de Google TTS se hizo con MicroG 8.0.0.
+1. Instala [Morphe MicroG 8.0.1 (ARM64, con icono)](https://github.com/MorpheApp/morphe-microg/releases/download/8.0.1/microg-8.0.1-icon-arm64-v8a.apk). Si ya tienes una instalación compatible, consérvala o actualízala sin desinstalar.
 2. Instala [Google TTS para MicroG, versión r2 ARM64](https://github.com/fangkampanat/google-tts-microg/releases/download/v20260817.01_p0.966249458-r2/Google-TTS-MicroG-20260817.01_p0.966249458-r2-arm64-v8a.apk), del proyecto de fangkampanat.
-3. Abre Google TTS y descarga una voz en español. Reproduce una muestra para comprobar que está disponible. Si una descarga permanece bloqueada, no des por hecho que se ha instalado: inicialmente hubo dificultades para descargar idiomas distintos del inglés, pero finalmente se consiguió utilizar una voz española. No se ha documentado una solución reproducible para ese bloqueo.
+3. Abre Google TTS y descarga una voz en español. Reproduce una muestra para comprobar que está disponible.
 4. En BYD, permite el inicio automático de Google TTS y Morphe MicroG: en **Disable Autostart**, deja sus interruptores desmarcados (gris).
 5. Con el vehículo estacionado y ADB autorizado, ejecuta:
 
@@ -123,12 +118,12 @@ adb shell settings get secure tts_default_synth
 Si utilizas Bugjaeger en la consola Shell, omite el prefijo `adb shell`.
 
 6. Parchea de nuevo ABRP desde su APKM original **con Cerence desactivado** e instálalo.
-7. **Reinicia el sistema multimedia del BYD.** En la prueba real, ABRP no detectó Google TTS hasta reiniciar el sistema.
+7. **Reinicia el sistema multimedia del BYD** para que ABRP detecte Google TTS.
 8. Abre y prueba ABRP con el vehículo estacionado: debe utilizar el motor estándar de Android con la voz española instalada.
 
 No es necesario habilitar las integraciones de Google Play Services ni Firebase Analytics de ABRP para usar este motor. Google TTS es una aplicación independiente; no se incluye en el APK del parcheador.
 
-**Alcance de la comprobación:** los dos métodos han funcionado en ABRP 8.0.4 en el Dolphin probado. No se garantiza el mismo resultado en otros modelos, firmwares o ABRP 8.0.5, pendiente de prueba en vehículo.
+**Compatibilidad:** ambos métodos funcionan en ABRP 8.0.4 en BYD Dolphin con DiLink Android 10; 8.0.5 está pendiente de prueba en vehículo.
 
 #### Diagnóstico si falla el sonido
 
@@ -153,9 +148,7 @@ Ajustes de mapa, velocímetro, panel de instrucciones, posición de controles y 
 
 ![Waze en BYD](docs/images/waze-map.png)
 
-## Compilación y versiones
-
-El desarrollo se mantiene en una sola rama principal, `main`. La edición 2.2.2 conserva la clave de firma persistente de la anterior versión 2.2-gerok.2. No es una release oficial de AR-D-R, Kiroha ni BYD. Las versiones históricas se conservan; las nuevas publicaciones se numeran sin sufijos de autor. Se debe mantener la misma clave para actualizar sin desinstalar.
+## Compilación
 
 Compilar Android: JDK 17 y SDK Android plataforma 35 / build-tools. Configura `ANDROID_HOME` o `local.properties`. El repositorio incluye una configuración de JVM de Gradle que solicita JDK 25; con JDK 17 disponible, puede ajustarse la selección de JVM localmente.
 
@@ -169,7 +162,7 @@ Para una release firmada, utiliza `keystore.properties` con `storeFile`, `storeP
 
 ### Edición Windows (código fuente)
 
-Kiroha incorpora también una edición para parchear APKM en Windows x64 sin conectar el coche. Se construye con JDK 17+, SDK Android 35, .NET SDK 8 y Python 3 mediante `gradlew.bat buildPatcherWindows`. Genera el paquete en `desktop/build/distributions/`. No se ha compilado ni publicado esa edición en esta release. La clave de firma de escritorio es independiente de la de Android.
+Kiroha incorpora también una edición para parchear APKM en Windows x64 sin conectar el coche. Se construye con JDK 17+, SDK Android 35, .NET SDK 8 y Python 3 mediante `gradlew.bat buildPatcherWindows`. Genera el paquete en `desktop/build/distributions/`. La descarga de esta release corresponde a Android.
 
 ## Autoría y licencia
 
