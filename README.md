@@ -47,7 +47,7 @@ La detección es estricta: no sirve cualquier versión ni cualquier variante del
 | **8.0.4** | **arm64-v8a, 480–640 dpi, Android 10+, compilación 6166**, 28 APK |
 | **8.0.5 (pendiente de prueba)** | **arm64-v8a, 480–640 dpi, Android 10+, compilación 6179**, 28 APK |
 
-[ABRP 7.1.7](https://www.apkmirror.com/apk/rivian-llc-2/a-better-routeplanner-abrp/a-better-routeplanner-abrp-7-1-7-release/a-better-routeplanner-abrp-7-1-7-android-apk-download/) · [ABRP 7.1.12](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-7-1-12-release/a-better-routeplanner-abrp-7-1-12-android-apk-download/) · [ABRP 8.0.4](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-8-0-4-release/a-better-routeplanner-abrp-8-0-4-android-apk-download/) · [ABRP 8.0.5](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-8-0-5-release/a-better-routeplanner-abrp-8-0-5-android-apk-download/)
+[ABRP 7.1.7](https://www.apkmirror.com/apk/rivian-llc-2/a-better-routeplanner-abrp/a-better-routeplanner-abrp-7-1-7-release/a-better-routeplanner-abrp-7-1-7-android-apk-download/) · [ABRP 7.1.12](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-7-1-12-release/a-better-routeplanner-abrp-7-1-12-android-apk-download/) · [ABRP 8.0.4](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-8-0-4-release/a-better-routeplanner-abrp-8-0-4-2-android-apk-download/) · [ABRP 8.0.5](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-8-0-5-release/a-better-routeplanner-abrp-8-0-5-android-apk-download/)
 
 ## Instalación paso a paso
 
@@ -103,8 +103,8 @@ En este vehículo, la incidencia de inicialización presente en 8.0.4 quedó res
 
 #### Método B: Google TTS (motor de voz predeterminado de Android)
 
-1. Instala [Morphe MicroG 8.0.0 (ARM64)](https://github.com/MorpheApp/MicroG-RE/releases/tag/8.0.0) si no lo tienes ya instalado. Si tu instalación de Google Maps utiliza esa misma versión, consérvala.
-2. Instala [Google TTS para MicroG, versión r2 ARM64](https://github.com/fangkampanat/google-tts-microg/releases/tag/v20260817.01_p0.966249458-r2), del proyecto de fangkampanat. El APK se descarga desde sus Releases.
+1. Instala [Morphe MicroG 8.0.1 (ARM64, con icono)](https://github.com/MorpheApp/morphe-microg/releases/download/8.0.1/microg-8.0.1-icon-arm64-v8a.apk). Si ya tienes una instalación compatible, consérvala o actualízala sin desinstalar. La prueba original de Google TTS se hizo con MicroG 8.0.0.
+2. Instala [Google TTS para MicroG, versión r2 ARM64](https://github.com/fangkampanat/google-tts-microg/releases/download/v20260817.01_p0.966249458-r2/Google-TTS-MicroG-20260817.01_p0.966249458-r2-arm64-v8a.apk), del proyecto de fangkampanat.
 3. Abre Google TTS y descarga una voz en español. Reproduce una muestra para comprobar que está disponible. Si una descarga permanece bloqueada, no des por hecho que se ha instalado: inicialmente hubo dificultades para descargar idiomas distintos del inglés, pero finalmente se consiguió utilizar una voz española. No se ha documentado una solución reproducible para ese bloqueo.
 4. En BYD, permite el inicio automático de Google TTS y Morphe MicroG: en **Disable Autostart**, deja sus interruptores desmarcados (gris).
 5. Con el vehículo estacionado y ADB autorizado, ejecuta:
