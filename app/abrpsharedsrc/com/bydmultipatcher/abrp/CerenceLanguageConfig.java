@@ -8,7 +8,7 @@ import java.nio.charset.StandardCharsets;
 public final class CerenceLanguageConfig {
     public static final String ASSET_NAME = "byd_cerence_language.txt";
     public static final String ZIP_ENTRY = "assets/" + ASSET_NAME;
-    public static final String DEFAULT_TAG = "fr-FR";
+    public static final String DEFAULT_TAG = "es-ES";
     private static final String[] TAGS = {"fr-FR", "en-US", "en-GB", "de-DE", "es-ES", "it-IT", "pt-PT", "pt-BR"};
     private static final String[] LABELS = {"Français (France)", "English (United States)", "English (United Kingdom)",
             "Deutsch (Deutschland)", "Español (España)", "Italiano (Italia)", "Português (Portugal)", "Português (Brasil)"};

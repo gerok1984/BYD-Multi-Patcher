@@ -1,24 +1,22 @@
-# BYD Multi Patcher — edición Gerok en castellano
+# BYD Multi Patcher — edición en castellano
 
 **Spotify, Waze y ABRP en la pantalla de tu BYD.** Fork comunitario del proyecto de [AR-D-R](https://github.com/AR-D-R/BYD-Multi-Patcher), con las ampliaciones de [Kiroha](https://github.com/Kiroha/BYD-Multi-Patcher) y una compilación Android lista para instalar.
 
-[Descargar 2.2-gerok.2 (APK)](https://github.com/gerok1984/BYD-Multi-Patcher/releases/download/v2.2-gerok.2/BYD-Multi-Patcher-2.2-gerok.2-experimental.apk) · [Releases](https://github.com/gerok1984/BYD-Multi-Patcher/releases) · [Documentación original en inglés](README.en.md) · [Licencia MIT](LICENSE)
+[Descargar el parcheador (APK)](https://github.com/gerok1984/BYD-Multi-Patcher/releases/latest) · [Releases](https://github.com/gerok1984/BYD-Multi-Patcher/releases) · [Documentación original en inglés](README.en.md) · [Licencia MIT](LICENSE)
 
-> **ABRP 8.0.4: voces en español comprobadas en BYD Dolphin (29/12/2026).** Tanto Cerence como Google TTS funcionan con la configuración de esta guía. La versión 2.2-gerok.2 conserva la etiqueta experimental porque ABRP 8.0.5 y otros vehículos/firmwares no están validados.
-
-> Este README documenta la última release de Gerok. El código de 2.2-gerok.2 está en la [rama de desarrollo 2.2](https://github.com/gerok1984/BYD-Multi-Patcher/tree/gerok/v2.2-experimental); `main` conserva la base anterior.
+> **ABRP 8.0.4: voces en español comprobadas en BYD Dolphin (29/12/2026).** Tanto Cerence como Google TTS funcionan con la configuración de esta guía. ABRP 8.0.4 es la versión recomendada; el perfil 8.0.5 está integrado, pendiente de comprobar en el coche.
 
 ![Interfaz del parcheador](docs/images/app.png)
 
-## Novedades 2.2
+## Novedades 2.2.2
 
-- Perfil ABRP 8.0.5 adaptado de [dpatrongomez #17](https://github.com/AR-D-R/BYD-Multi-Patcher/pull/17), conservando los cuatro perfiles anteriores.
+- Perfil ABRP 8.0.5 adaptado de [dpatrongomez #17](https://github.com/AR-D-R/BYD-Multi-Patcher/pull/17), incluida su última corrección de prioridad GPS sobre red, conservando los cuatro perfiles anteriores.
 - Español de España por defecto para nuevas configuraciones y compatibilidad con variantes de la API de voz Cerence.
 - Registro técnico de estado TTS, GPS y SOC sin datos de ruta ni porcentaje de batería.
 - Textos principales y controles Android traducidos al castellano.
-- [Notas técnicas, pruebas y limitaciones](https://github.com/gerok1984/BYD-Multi-Patcher/blob/gerok/v2.2-experimental/docs/GEROK-2.2.md).
+- [Notas técnicas, pruebas y limitaciones](docs/ABRP-2.2.md).
 
-**Firma:** 2.2-gerok.2 utiliza una nueva clave Gerok persistente, diferente de las ediciones anteriores. Android no permite actualizar directamente desde ellas. Desinstalar el parcheador elimina su clave local para las aplicaciones parcheadas; conserva los datos y paquetes que necesites antes de sustituirlo. El arranque offline completo sigue pendiente.
+**Firma:** la edición 2.2.2 conserva la clave de firma persistente de 2.2-gerok.2. Las versiones anteriores a esta última pueden tener una firma diferente; Android no permite actualizarlas directamente. Desinstalar el parcheador elimina su clave local para las aplicaciones parcheadas; conserva los datos y paquetes que necesites antes de sustituirlo. El arranque offline completo sigue pendiente.
 
 ## ¿Qué hace?
 
@@ -47,7 +45,7 @@ La detección es estricta: no sirve cualquier versión ni cualquier variante del
 | 7.1.7 / 7.1.8 | Paquete universal de 36 APK (7 densidades y 24 idiomas) |
 | 7.1.12 | ARM (arm64-v8a + armeabi-v7a), 34 APK |
 | **8.0.4** | **arm64-v8a, 480–640 dpi, Android 10+, compilación 6166**, 28 APK |
-| **8.0.5 (experimental)** | **arm64-v8a, 480–640 dpi, Android 10+, compilación 6179**, 28 APK |
+| **8.0.5 (pendiente de prueba)** | **arm64-v8a, 480–640 dpi, Android 10+, compilación 6179**, 28 APK |
 
 [ABRP 7.1.7](https://www.apkmirror.com/apk/rivian-llc-2/a-better-routeplanner-abrp/a-better-routeplanner-abrp-7-1-7-release/a-better-routeplanner-abrp-7-1-7-android-apk-download/) · [ABRP 7.1.12](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-7-1-12-release/a-better-routeplanner-abrp-7-1-12-android-apk-download/) · [ABRP 8.0.4](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-8-0-4-release/a-better-routeplanner-abrp-8-0-4-android-apk-download/) · [ABRP 8.0.5](https://www.apkmirror.com/apk/rivian-llc/a-better-routeplanner-abrp/a-better-routeplanner-abrp-8-0-5-release/a-better-routeplanner-abrp-8-0-5-android-apk-download/)
 
@@ -95,7 +93,7 @@ Las dos opciones de Google se mantuvieron deshabilitadas en la prueba. No desact
 
 #### Método A: voces nativas BYD Cerence (sin instalar un motor adicional)
 
-1. Usa la versión [2.2-gerok.2](https://github.com/gerok1984/BYD-Multi-Patcher/releases/tag/v2.2-gerok.2) o posterior compatible.
+1. Usa la [última versión del parcheador](https://github.com/gerok1984/BYD-Multi-Patcher/releases/latest).
 2. Selecciona el APKM original de ABRP 8.0.4 (6166).
 3. Activa **Usar voces nativas BYD Cerence en ABRP** y selecciona Español (España).
 4. Parchea e instala ABRP. Si Android solicita permiso para leer el almacenamiento, concédelo.
@@ -130,7 +128,7 @@ Si utilizas Bugjaeger en la consola Shell, omite el prefijo `adb shell`.
 
 No es necesario habilitar las integraciones de Google Play Services ni Firebase Analytics de ABRP para usar este motor. Google TTS es una aplicación independiente; no se incluye en el APK del parcheador.
 
-**Alcance de la comprobación:** los dos métodos han funcionado en ABRP 8.0.4 en el Dolphin probado. No se garantiza el mismo resultado en otros modelos, firmwares o ABRP 8.0.5, que sigue siendo experimental.
+**Alcance de la comprobación:** los dos métodos han funcionado en ABRP 8.0.4 en el Dolphin probado. No se garantiza el mismo resultado en otros modelos, firmwares o ABRP 8.0.5, pendiente de prueba en vehículo.
 
 #### Diagnóstico si falla el sonido
 
@@ -157,9 +155,9 @@ Ajustes de mapa, velocímetro, panel de instrucciones, posición de controles y 
 
 ## Compilación y versiones
 
-La edición 2.2-gerok.2 es una compilación Android de la rama [`gerok/v2.2-experimental`](https://github.com/gerok1984/BYD-Multi-Patcher/tree/gerok/v2.2-experimental), firmada con una clave Gerok persistente. Se han verificado compilación, firma v2/v3 e integridad del APK. No es una release oficial de AR-D-R, Kiroha ni BYD. Para compilaciones posteriores se necesita mantener la misma clave para actualizar sin desinstalar.
+El desarrollo se mantiene en una sola rama principal, `main`. La edición 2.2.2 conserva la clave de firma persistente de la anterior versión 2.2-gerok.2. No es una release oficial de AR-D-R, Kiroha ni BYD. Las versiones históricas se conservan; las nuevas publicaciones se numeran sin sufijos de autor. Se debe mantener la misma clave para actualizar sin desinstalar.
 
-Para compilar la versión aquí descrita, cambia primero a la rama `gerok/v2.2-experimental`. Compilar Android: JDK 17 y SDK Android plataforma 35 / build-tools. Configura `ANDROID_HOME` o `local.properties`. El repositorio incluye una configuración de JVM de Gradle que solicita JDK 25; con JDK 17 disponible, puede ajustarse la selección de JVM localmente.
+Compilar Android: JDK 17 y SDK Android plataforma 35 / build-tools. Configura `ANDROID_HOME` o `local.properties`. El repositorio incluye una configuración de JVM de Gradle que solicita JDK 25; con JDK 17 disponible, puede ajustarse la selección de JVM localmente.
 
 ```bash
 bash gradlew :app:assembleDebug

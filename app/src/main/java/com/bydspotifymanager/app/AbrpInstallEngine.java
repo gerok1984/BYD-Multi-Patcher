@@ -230,6 +230,7 @@ final class AbrpInstallEngine {
                 }
                 if (profile.locationDexEntry.equals(name)) {
                     data = AbrpDexUtil.forceAndroidLocationManager(data);
+                    if (profile == AbrpVersionProfile.VERSION_805) data = AbrpDexUtil.prefer805Gps(data);
                     locationDexPatched = true;
                 }
                 if (profile.ttsDexEntry.equals(name)) {
@@ -359,7 +360,9 @@ final class AbrpInstallEngine {
             if (directBydBattery) {
                 AbrpDexUtil.verifyMainApplicationSubclassable(IoUtil.readAll(zip.getInputStream(mainApplicationDex)));
             }
-            AbrpDexUtil.verifyAndroidLocationManagerForced(IoUtil.readAll(zip.getInputStream(locationDex)));
+            byte[] verifiedLocationDex = IoUtil.readAll(zip.getInputStream(locationDex));
+            AbrpDexUtil.verifyAndroidLocationManagerForced(verifiedLocationDex);
+            if (profile == AbrpVersionProfile.VERSION_805) AbrpDexUtil.verify805Gps(verifiedLocationDex);
             if (nativeBydTts) AbrpDexUtil.verifyTextToSpeechRedirect(IoUtil.readAll(zip.getInputStream(ttsDex)));
             else AbrpDexUtil.verifyTextToSpeechStock(IoUtil.readAll(zip.getInputStream(ttsDex)));
             if (disableGooglePlayServices) {

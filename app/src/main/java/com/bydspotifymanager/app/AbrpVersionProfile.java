@@ -29,8 +29,13 @@ final class AbrpVersionProfile {
             "92df8cf6915b5086bcb97ca4ca8b3b622da67121179ab1a2f575cca2716c0b26",
             "classes2.dex", "classes2.dex", "classes2.dex", "classes4.dex", "abrp_direct_hook_804/classes.dex",
             new String[]{"arm64_v8a"}, new String[]{"xxhdpi", "xxxhdpi"}, "arm64-v8a · 480-640dpi · Android 10+");
-    static final String SUPPORTED_LABEL = "7.1.7 / 7.1.8 / 7.1.12 / 8.0.4";
-    private static final AbrpVersionProfile[] ALL = {VERSION_717, VERSION_718, VERSION_7112, VERSION_804};
+    // ABRP 8.0.5: exact original from dpatrongomez PR #17; same DEX ABI as 8.0.4.
+    static final AbrpVersionProfile VERSION_805 = new AbrpVersionProfile("8.0.5", 6179L,
+            "f2422a2ab127793963cde9a3d2596970f230edce7c0c237f742963ba32a4bc8f",
+            "classes2.dex", "classes2.dex", "classes2.dex", "classes4.dex", "abrp_direct_hook_804/classes.dex",
+            new String[]{"arm64_v8a"}, new String[]{"xxhdpi", "xxxhdpi"}, "arm64-v8a · 480-640dpi · Android 10+");
+    static final String SUPPORTED_LABEL = "7.1.7 / 7.1.8 / 7.1.12 / 8.0.4 / 8.0.5";
+    private static final AbrpVersionProfile[] ALL = {VERSION_717, VERSION_718, VERSION_7112, VERSION_804, VERSION_805};
 
     final String versionName;
     final long versionCode;

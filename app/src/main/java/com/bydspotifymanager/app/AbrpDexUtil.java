@@ -230,6 +230,24 @@ final class AbrpDexUtil {
      *   - force provider name "gps"
      *   - skip GoogleDeviceLocationProvider availability probing entirely
      */
+    // ABRP 8.0.5 only — provider order fix adapted from dpatrongomez (PR #17, MIT).
+    // Both branches target the existing HIGH (GPS-first) list; PASSIVE is unchanged.
+    static byte[] prefer805Gps(byte[] input) throws Exception {
+        requireWords(input, 0x0037120e, 0x1032, 0x001d);
+        requireWords(input, 0x00371218, 0x4032, 0x000f);
+        byte[] out = input.clone();
+        putWord(out, 0x00371210, 0x0031);
+        putWord(out, 0x0037121a, 0x002c);
+        out = DexUtil.repair(out);
+        verify805Gps(out);
+        return out;
+    }
+
+    static void verify805Gps(byte[] dex) {
+        requireWords(dex, 0x0037120e, 0x1032, 0x0031);
+        requireWords(dex, 0x00371218, 0x4032, 0x002c);
+    }
+
     static byte[] forceAndroidLocationManager(byte[] input) throws Exception {
         LocationLayout layout = locationLayout(input);
         requireLocationMethods(input, layout);

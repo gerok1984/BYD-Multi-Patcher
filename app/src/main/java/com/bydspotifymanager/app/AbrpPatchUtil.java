@@ -76,6 +76,9 @@ final class AbrpPatchUtil {
         if (input != null && input.length == AbrpHermes7112.LENGTH) {
             return AbrpHermes7112.patch(input, autoDayNightDefault, nativeBydTts);
         }
+        if (input != null && input.length == Abrp805PatchUtil.HERMES_LENGTH) {
+            return Abrp805PatchUtil.patchHermesBundle(input, autoDayNightDefault, nativeBydTts);
+        }
         if (input != null && input.length == AbrpHermes804.LENGTH) {
             return AbrpHermes804.patch(input, autoDayNightDefault, nativeBydTts);
         }
@@ -215,6 +218,7 @@ final class AbrpPatchUtil {
     static byte[] patchManifestForByd(byte[] input, boolean directBydBattery, boolean nativeBydTts) {
         int targetSdk = nativeBydTts ? 28 : 34;
         byte[] out = inspectManifest(input, true, targetSdk);
+        if (nativeBydTts) out = ensureCerenceReadPermission(out);
         if (!directBydBattery) {
             verifyApplication(out, false);
             verifyDirectManifestExtras(out, false);
@@ -235,8 +239,66 @@ final class AbrpPatchUtil {
 
     static void verifyPatchedManifest(byte[] input, boolean directBydBattery, boolean nativeBydTts) {
         inspectManifest(input, false, nativeBydTts ? 28 : 34);
+        if (nativeBydTts && !hasCerenceReadPermission(input)) {
+            throw new IllegalArgumentException("ABRP Cerence requires READ_EXTERNAL_STORAGE on Android 10");
+        }
         verifyApplication(input, directBydBattery);
         verifyDirectManifestExtras(input, directBydBattery);
+    }
+
+    private static final String CERENCE_READ_PERMISSION = "android.permission.READ_EXTERNAL_STORAGE";
+
+    // ABRP 8.0.4 no longer declares this legacy permission. Cerence's
+    // permission check cannot succeed on Android 10 unless it is declared.
+    private static byte[] ensureCerenceReadPermission(byte[] manifest) {
+        if (hasCerenceReadPermission(manifest)) return manifest;
+        byte[] patched = addRootStringElements(manifest, "uses-permission",
+                new String[]{CERENCE_READ_PERMISSION});
+        if (!hasCerenceReadPermission(patched)) {
+            throw new IllegalArgumentException("Cannot enable Cerence storage read permission on Android 10");
+        }
+        return patched;
+    }
+
+    private static boolean hasCerenceReadPermission(byte[] manifest) {
+        int rootHeader = Spotify89BinaryUtil.u16(manifest, 2);
+        Spotify89BinaryUtil.Pool pool = Spotify89BinaryUtil.parsePool(manifest, rootHeader);
+        List<String> strings = pool.strings;
+        int offset = firstXmlNodeOffset(manifest, rootHeader, pool.size);
+        int depth = 0;
+        while (offset + 8 <= manifest.length) {
+            int type = Spotify89BinaryUtil.u16(manifest, offset);
+            int size = Spotify89BinaryUtil.i32(manifest, offset + 4);
+            if (size < 8 || size > manifest.length - offset) {
+                throw new IllegalArgumentException("Malformed ABRP manifest while checking Cerence permission");
+            }
+            if (type == 0x0102) {
+                int tagIndex = Spotify89BinaryUtil.i32(manifest, offset + 20);
+                String tag = tagIndex >= 0 && tagIndex < strings.size() ? strings.get(tagIndex) : null;
+                if (depth == 1 && ("uses-permission".equals(tag) || "uses-permission-sdk-23".equals(tag))
+                        && CERENCE_READ_PERMISSION.equals(readStringAttribute(manifest, offset, strings, "name"))) {
+                    int attrStart = offset + 16 + Spotify89BinaryUtil.u16(manifest, offset + 24);
+                    int attrSize = Spotify89BinaryUtil.u16(manifest, offset + 26);
+                    int attrCount = Spotify89BinaryUtil.u16(manifest, offset + 28);
+                    boolean activeOnAndroid10 = true;
+                    for (int i = 0; i < attrCount; i++) {
+                        int attribute = attrStart + i * attrSize;
+                        int index = Spotify89BinaryUtil.i32(manifest, attribute + 4);
+                        if (index >= 0 && index < strings.size() && "maxSdkVersion".equals(strings.get(index))) {
+                            int valueType = manifest[attribute + 15] & 0xff;
+                            activeOnAndroid10 = (valueType == 0x10 || valueType == 0x11)
+                                    && Spotify89BinaryUtil.i32(manifest, attribute + 16) >= 29;
+                        }
+                    }
+                    if (activeOnAndroid10) return true;
+                }
+                depth++;
+            } else if (type == 0x0103) {
+                depth--;
+            }
+            offset += size;
+        }
+        return false;
     }
 
     private static void verifyApplication(byte[] input, boolean directBydBattery) {
@@ -636,6 +698,10 @@ final class AbrpPatchUtil {
     static void verifyPatchedHermes(byte[] bundle, boolean autoDayNightDefault, boolean nativeBydTts) throws Exception {
         if (bundle != null && bundle.length == AbrpHermes7112.LENGTH) {
             AbrpHermes7112.verify(bundle, autoDayNightDefault, nativeBydTts);
+            return;
+        }
+        if (bundle != null && bundle.length == Abrp805PatchUtil.HERMES_LENGTH) {
+            Abrp805PatchUtil.verifyPatchedHermes(bundle, autoDayNightDefault, nativeBydTts);
             return;
         }
         if (bundle != null && bundle.length == AbrpHermes804.LENGTH) {

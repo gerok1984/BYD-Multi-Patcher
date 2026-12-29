@@ -1,3 +1,11 @@
+# 2.2.2 — edición en castellano
+
+- Una sola rama principal (`main`); nombre BYD Multi Patcher sin sufijo de autor.
+- Conserva las traducciones, los perfiles y las correcciones anteriores, incluida la voz Cerence en español y los permisos necesarios para ABRP 8.0.4.
+- Integra el perfil 8.0.5 de dpatrongomez y su corrección de prioridad GPS en modos Balanced/Low (solo en ese perfil, con validación estricta); pendiente de comprobación en vehículo.
+- Documenta los dos motores de voz comprobados en ABRP 8.0.4, Cerence y Google TTS.
+- Conserva la firma persistente de 2.2-gerok.2.
+
 ## What changed in v2.1
 
 - Added **BYD instrument-cluster track display** for Spotify 8.9 and 9.1. The feature is enabled by default and can be turned off if required.
